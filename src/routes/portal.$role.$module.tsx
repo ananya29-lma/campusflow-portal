@@ -62,7 +62,7 @@ function ModulePage() {
     <div className="space-y-4 lg:space-y-5">
       <Glass className="p-5 lg:p-6">
         <div className="flex items-start gap-4">
-          <span className="bg-gold hidden size-12 shrink-0 place-items-center rounded-2xl text-primary-foreground sm:grid">
+          <span className="bg-brand hidden size-12 shrink-0 place-items-center rounded-2xl text-primary-foreground sm:grid">
             <mod.icon className="size-6" aria-hidden />
           </span>
           <div className="min-w-0">
@@ -83,7 +83,7 @@ function ModulePage() {
               aria-current={s.id === sub.id ? "page" : undefined}
               className={
                 s.id === sub.id
-                  ? "bg-gold shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground"
+                  ? "bg-brand shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground"
                   : "glass-soft shrink-0 rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               }
             >

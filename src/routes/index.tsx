@@ -38,7 +38,7 @@ function Index() {
       <main className="flex flex-1 flex-col justify-center py-12">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Consolidated dashboard system</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">
-          One portal for every role, <span className="text-gold">connected by duty.</span>
+          One portal for every role, <span className="text-brand">connected by duty.</span>
         </h1>
         <p className="mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
           Each role sees its own responsibilities. Requests move between roles for review, recommendation and final
@@ -54,7 +54,7 @@ function Index() {
               className="glass group flex flex-col rounded-3xl p-6 transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-ring"
             >
               <div className="flex items-center gap-4">
-                <span className="bg-gold grid size-14 place-items-center rounded-2xl font-display text-lg font-bold text-primary-foreground">
+                <span className="bg-brand grid size-14 place-items-center rounded-2xl font-display text-lg font-bold text-primary-foreground">
                   {role.initials}
                 </span>
                 <div className="min-w-0">

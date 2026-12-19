@@ -1,3 +1,5 @@
+import { GraduationCap, Landmark } from "lucide-react";
+
 import { deanModules } from "./dean";
 import { principalModules } from "./principal";
 import type { PortalModule, RoleConfig } from "./types";
@@ -11,6 +13,8 @@ export const ROLES: Record<Role, RoleConfig> = {
     title: "Principal",
     person: "Dr. Meera Krishnan",
     initials: "MK",
+    icon: Landmark,
+    tint: "bg-tile-blue",
     designation: "Principal",
     scope:
       "Monitoring and oversight across the institution. Records are view-only unless they sit under Approvals.",
@@ -21,6 +25,8 @@ export const ROLES: Record<Role, RoleConfig> = {
     title: "Dean",
     person: "Dr. Arvind Rao",
     initials: "AR",
+    icon: GraduationCap,
+    tint: "bg-tile-violet",
     designation: "Dean (Academics)",
     scope:
       "Monitoring, review and recommendation across departments. Records are read-only unless the module provides a recommendation action.",

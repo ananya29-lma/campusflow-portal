@@ -84,6 +84,9 @@ export interface RoleConfig {
   title: string;
   person: string;
   initials: string;
+  /** Picture and colour of the role's button in the top menu bar. */
+  icon: LucideIcon;
+  tint: string;
   designation: string;
   scope: string;
   modules: PortalModule[];

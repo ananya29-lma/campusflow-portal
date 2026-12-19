@@ -81,57 +81,62 @@
   --font-display: "Sora", "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Single dark "glass" theme: deep navy canvas, frosted panels, gold accent (from the SOP's navy + gold). */
+/* Single dark "glass" theme, from the user's reference screenshot: charcoal canvas with a warm
+   red glow and a cool blue glow, frosted grey panels, white text, bright blue accent. */
 :root {
   color-scheme: dark;
   --radius: 0.875rem;
-  --background: oklch(0.17 0.045 268);
-  --foreground: oklch(0.97 0.008 260);
-  --card: oklch(1 0 0 / 6%);
-  --card-foreground: oklch(0.97 0.008 260);
-  --popover: oklch(0.23 0.05 268 / 92%);
-  --popover-foreground: oklch(0.97 0.008 260);
-  --primary: oklch(0.83 0.13 82);
-  --primary-foreground: oklch(0.2 0.045 268);
-  --secondary: oklch(1 0 0 / 9%);
-  --secondary-foreground: oklch(0.97 0.008 260);
-  --muted: oklch(1 0 0 / 6%);
-  --muted-foreground: oklch(0.78 0.03 262);
-  --accent: oklch(1 0 0 / 11%);
-  --accent-foreground: oklch(0.98 0.005 260);
-  --destructive: oklch(0.7 0.19 22);
-  --destructive-foreground: oklch(0.98 0.005 260);
-  --success: oklch(0.8 0.15 160);
-  --warning: oklch(0.82 0.14 65);
-  --info: oklch(0.8 0.1 232);
-  --border: oklch(1 0 0 / 12%);
+  --background: oklch(0.16 0.006 265);
+  --foreground: oklch(0.98 0.003 260);
+  --card: oklch(1 0 0 / 7%);
+  --card-foreground: oklch(0.98 0.003 260);
+  --popover: oklch(0.23 0.008 265 / 94%);
+  --popover-foreground: oklch(0.98 0.003 260);
+  --primary: oklch(0.66 0.18 252);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(1 0 0 / 10%);
+  --secondary-foreground: oklch(0.98 0.003 260);
+  --muted: oklch(1 0 0 / 7%);
+  --muted-foreground: oklch(0.76 0.008 265);
+  --accent: oklch(1 0 0 / 12%);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.68 0.2 22);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.8 0.15 165);
+  --warning: oklch(0.78 0.14 45);
+  --info: oklch(0.78 0.11 240);
+  --border: oklch(1 0 0 / 13%);
   --input: oklch(1 0 0 / 18%);
-  --ring: oklch(0.83 0.13 82);
-  --chart-1: oklch(0.83 0.13 82);
-  --chart-2: oklch(0.8 0.1 232);
-  --chart-3: oklch(0.8 0.15 160);
-  --chart-4: oklch(0.72 0.16 300);
-  --chart-5: oklch(0.7 0.19 22);
-  --sidebar: oklch(1 0 0 / 6%);
-  --sidebar-foreground: oklch(0.97 0.008 260);
-  --sidebar-primary: oklch(0.83 0.13 82);
-  --sidebar-primary-foreground: oklch(0.2 0.045 268);
-  --sidebar-accent: oklch(1 0 0 / 11%);
-  --sidebar-accent-foreground: oklch(0.98 0.005 260);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.83 0.13 82);
+  --ring: oklch(0.66 0.18 252);
+  --chart-1: oklch(0.76 0.15 38);
+  --chart-2: oklch(0.66 0.18 252);
+  --chart-3: oklch(0.8 0.15 165);
+  --chart-4: oklch(0.68 0.17 300);
+  --chart-5: oklch(0.8 0.15 80);
+  --sidebar: oklch(1 0 0 / 7%);
+  --sidebar-foreground: oklch(0.98 0.003 260);
+  --sidebar-primary: oklch(0.66 0.18 252);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(1 0 0 / 12%);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(1 0 0 / 13%);
+  --sidebar-ring: oklch(0.66 0.18 252);
 
-  --glass: oklch(1 0 0 / 6%);
-  --glass-strong: oklch(0.24 0.05 268 / 90%);
-  --glass-border: oklch(1 0 0 / 14%);
+  /* Coloured square menu buttons. */
+  --tile-blue: linear-gradient(160deg, oklch(0.72 0.16 245), oklch(0.58 0.2 256));
+  --tile-violet: linear-gradient(160deg, oklch(0.7 0.17 300), oklch(0.55 0.2 292));
+
+  --glass: oklch(1 0 0 / 7%);
+  --glass-strong: oklch(0.22 0.008 265 / 92%);
+  --glass-border: oklch(1 0 0 / 15%);
   --glass-highlight: inset 0 1px 0 0 oklch(1 0 0 / 14%);
-  --shadow-glass: 0 20px 50px -24px oklch(0.08 0.04 268 / 90%);
-  --gradient-gold: linear-gradient(135deg, oklch(0.88 0.12 88), oklch(0.74 0.14 70));
+  --shadow-glass: 0 20px 50px -24px oklch(0 0 0 / 80%);
+  --gradient-brand: linear-gradient(160deg, oklch(0.7 0.17 248), oklch(0.58 0.2 256));
   --backdrop:
-    radial-gradient(60rem 40rem at 8% -10%, oklch(0.5 0.2 275 / 55%), transparent 60%),
-    radial-gradient(48rem 36rem at 100% 0%, oklch(0.6 0.13 215 / 38%), transparent 60%),
-    radial-gradient(50rem 40rem at 60% 110%, oklch(0.75 0.13 80 / 20%), transparent 60%),
-    linear-gradient(160deg, oklch(0.2 0.06 272), oklch(0.14 0.04 262));
+    radial-gradient(46rem 34rem at 42% 28%, oklch(0.5 0.17 28 / 42%), transparent 62%),
+    radial-gradient(44rem 34rem at 92% 22%, oklch(0.52 0.11 235 / 36%), transparent 62%),
+    radial-gradient(40rem 30rem at 10% 100%, oklch(0.45 0.1 250 / 22%), transparent 62%),
+    linear-gradient(180deg, oklch(0.17 0.006 265), oklch(0.13 0.005 265));
 }
 
 @layer base {
@@ -175,12 +180,20 @@
   border: 1px solid oklch(1 0 0 / 9%);
 }
 
-@utility bg-gold {
-  background-image: var(--gradient-gold);
+@utility bg-brand {
+  background-image: var(--gradient-brand);
 }
 
-@utility text-gold {
-  background-image: var(--gradient-gold);
+@utility text-brand {
+  background-image: var(--gradient-brand);
   background-clip: text;
   color: transparent;
+}
+
+@utility bg-tile-blue {
+  background-image: var(--tile-blue);
+}
+
+@utility bg-tile-violet {
+  background-image: var(--tile-violet);
 }

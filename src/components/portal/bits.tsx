@@ -76,7 +76,7 @@ export function ProgressBar({ value, max = 100, flagged = false }: { value: numb
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-secondary" role="presentation">
       <div
-        className={cn("h-full rounded-full", flagged ? "bg-destructive" : "bg-gold")}
+        className={cn("h-full rounded-full", flagged ? "bg-destructive" : "bg-brand")}
         style={{ width: `${pct}%` }}
       />
     </div>

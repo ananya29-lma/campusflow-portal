@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Bell, BookMarked, ChevronsUpDown, GraduationCap, LayoutDashboard, LogOut, Menu, Repeat } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Bell, BookMarked, ChevronsUpDown, LayoutDashboard, LogOut, School } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -12,21 +12,29 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { usePortal } from "@/hooks/use-portal";
 import { PORTAL_NAME, ROLES } from "@/lib/portal/roles";
 import type { RoleConfig } from "@/lib/portal/types";
 import { cn } from "@/lib/utils";
 
-const navItem =
-  "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
-const navActive = { className: "bg-accent text-foreground shadow-[inset_3px_0_0_0_var(--primary)]" };
+const roleTab =
+  "relative grid size-11 place-items-center rounded-xl text-primary-foreground opacity-60 shadow-[inset_0_1px_0_0_oklch(1_0_0/30%)] transition hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+/* The chosen role is full strength with a dot under it, as in the reference design. */
+const roleTabActive = {
+  className:
+    "opacity-100 after:absolute after:-bottom-2 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-foreground",
+};
+
+const sectionTab =
+  "flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
+const sectionTabActive = { className: "bg-accent text-foreground shadow-[inset_0_-2px_0_0_var(--primary)]" };
 
 export function Brand() {
   return (
     <div className="flex items-center gap-3">
-      <span className="bg-gold grid size-10 shrink-0 place-items-center rounded-xl text-primary-foreground">
-        <GraduationCap className="size-5" aria-hidden />
+      <span className="bg-brand grid size-10 shrink-0 place-items-center rounded-xl text-primary-foreground">
+        <School className="size-5" aria-hidden />
       </span>
       <span className="min-w-0">
         <span className="block truncate font-display text-sm font-semibold leading-tight">{PORTAL_NAME}</span>
@@ -36,42 +44,76 @@ export function Brand() {
   );
 }
 
-function Nav({ role, onNavigate }: { role: RoleConfig; onNavigate?: () => void }) {
+/** Top menu bar: the roles, as icon-only square buttons; the name shows on hover. */
+function RoleTabs() {
   const { requests } = usePortal();
-  const waiting = requests.filter((r) => r.stage === role.id).length;
-  const click = onNavigate ? { onClick: onNavigate } : {};
   return (
-    <nav className="flex flex-1 flex-col gap-1 overflow-y-auto" aria-label={`${role.title} menu`}>
-      <Link to="/portal/$role" params={{ role: role.id }} activeOptions={{ exact: true }} activeProps={navActive} className={navItem} {...click}>
+    <TooltipProvider delayDuration={150}>
+      <nav className="flex items-center gap-3" aria-label="Roles">
+        {Object.values(ROLES).map((r) => {
+          const waiting = requests.filter((q) => q.stage === r.id).length;
+          return (
+            <Tooltip key={r.id}>
+              <TooltipTrigger asChild>
+                <Link
+                  to="/portal/$role"
+                  params={{ role: r.id }}
+                  aria-label={waiting ? `${r.title}, ${waiting} waiting` : r.title}
+                  activeProps={roleTabActive}
+                  className={cn(roleTab, r.tint)}
+                >
+                  <r.icon className="size-5" aria-hidden />
+                  {waiting ? (
+                    <span className="absolute -right-1.5 -top-1.5 grid min-w-4.5 place-items-center rounded-full border border-glass-border bg-background px-1 text-[0.65rem] font-bold leading-4 text-foreground">
+                      {waiting}
+                    </span>
+                  ) : null}
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent side="bottom" sideOffset={12} className="glass-strong rounded-lg bg-popover text-popover-foreground">
+                {r.title}
+              </TooltipContent>
+            </Tooltip>
+          );
+        })}
+      </nav>
+    </TooltipProvider>
+  );
+}
+
+/** Below the top bar: the chosen role's sections as tabs. */
+function SectionTabs({ role }: { role: RoleConfig }) {
+  return (
+    <nav
+      className="glass mt-3 flex gap-1 overflow-x-auto rounded-2xl p-1.5 lg:flex-wrap lg:overflow-visible"
+      aria-label={`${role.title} sections`}
+    >
+      <Link
+        to="/portal/$role"
+        params={{ role: role.id }}
+        activeOptions={{ exact: true }}
+        activeProps={sectionTabActive}
+        className={sectionTab}
+      >
         <LayoutDashboard className="size-4 shrink-0" aria-hidden />
-        <span className="flex-1">Overview</span>
-        {waiting ? (
-          <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">{waiting}</span>
-        ) : null}
+        Overview
       </Link>
-      <p className="px-3 pb-1 pt-4 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground/80">
-        {role.title} dashboard
-      </p>
       {role.modules.map((m) => (
         <Link
           key={m.id}
           to="/portal/$role/$module"
           params={{ role: role.id, module: m.id }}
           activeOptions={{ includeSearch: false }}
-          activeProps={navActive}
-          className={navItem}
-          {...click}
+          activeProps={sectionTabActive}
+          className={sectionTab}
         >
           <m.icon className="size-4 shrink-0" aria-hidden />
-          <span className="min-w-0 flex-1 truncate">{m.title}</span>
+          <span className="whitespace-nowrap">{m.title}</span>
         </Link>
       ))}
-      <p className="px-3 pb-1 pt-4 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground/80">
-        Reference
-      </p>
-      <Link to="/portal/$role/guide" params={{ role: role.id }} activeProps={navActive} className={navItem} {...click}>
+      <Link to="/portal/$role/guide" params={{ role: role.id }} activeProps={sectionTabActive} className={sectionTab}>
         <BookMarked className="size-4 shrink-0" aria-hidden />
-        Workflows &amp; access
+        <span className="whitespace-nowrap">Workflows &amp; access</span>
       </Link>
     </nav>
   );
@@ -84,7 +126,7 @@ function Notifications({ role }: { role: RoleConfig }) {
   return (
     <Popover onOpenChange={(open) => !open && markRead(role.id)}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative rounded-xl" aria-label={`Notifications, ${unread} unread`}>
+        <Button variant="ghost" size="icon" className="relative rounded-full" aria-label={`Notifications, ${unread} unread`}>
           <Bell aria-hidden />
           {unread ? (
             <span className="absolute -right-0.5 -top-0.5 grid size-4.5 place-items-center rounded-full bg-primary text-[0.65rem] font-bold text-primary-foreground">
@@ -113,30 +155,29 @@ function Notifications({ role }: { role: RoleConfig }) {
 }
 
 function UserMenu({ role }: { role: RoleConfig }) {
-  const other = role.id === "principal" ? ROLES.dean : ROLES.principal;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="glass-soft flex items-center gap-2.5 rounded-xl py-1.5 pl-1.5 pr-2.5 text-left transition-colors hover:bg-accent">
-          <span className="bg-gold grid size-8 place-items-center rounded-lg text-xs font-bold text-primary-foreground">
+        <button
+          className="glass-soft flex items-center gap-2.5 rounded-full p-1 text-left sm:pr-2.5 transition-colors hover:bg-accent"
+          aria-label={`Account: ${role.person}`}
+        >
+          <span className="bg-brand grid size-8 place-items-center rounded-full text-xs font-bold text-primary-foreground">
             {role.initials}
           </span>
-          <span className="hidden sm:block">
+          <span className="hidden xl:block">
             <span className="block text-sm font-semibold leading-tight">{role.person}</span>
             <span className="block text-xs text-muted-foreground">{role.designation}</span>
           </span>
-          <ChevronsUpDown className="size-4 text-muted-foreground" aria-hidden />
+          <ChevronsUpDown className="hidden size-4 text-muted-foreground sm:block" aria-hidden />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60 rounded-xl backdrop-blur-xl">
-        <DropdownMenuLabel>Signed in as {role.title}</DropdownMenuLabel>
+        <DropdownMenuLabel>
+          {role.person}
+          <span className="block text-xs font-normal text-muted-foreground">{role.designation}</span>
+        </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link to="/portal/$role" params={{ role: other.id }}>
-            <Repeat aria-hidden />
-            Switch to {other.title} view
-          </Link>
-        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/">
             <LogOut aria-hidden />
@@ -149,42 +190,26 @@ function UserMenu({ role }: { role: RoleConfig }) {
 }
 
 export function PortalShell({ role, children }: { role: RoleConfig; children: ReactNode }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <div className="mx-auto min-h-screen max-w-[1600px] gap-4 p-3 lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:p-4">
-      <aside className="glass sticky top-4 hidden h-[calc(100vh-2rem)] flex-col gap-5 rounded-3xl p-4 lg:flex">
-        <Brand />
-        <Nav role={role} />
-      </aside>
+    <div className="mx-auto min-h-screen max-w-[1600px] p-3 lg:p-4">
+      <header className="glass sticky top-3 z-30 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full px-2.5 py-2 sm:gap-3 lg:top-4 lg:px-4">
+        <Link to="/" className="flex min-w-0 items-center gap-3 rounded-full" aria-label={`${PORTAL_NAME} home`}>
+          <span className="bg-brand grid size-10 shrink-0 place-items-center rounded-full text-primary-foreground">
+            <School className="size-5" aria-hidden />
+          </span>
+          <span className="hidden truncate font-display text-base font-semibold lg:block">{PORTAL_NAME}</span>
+        </Link>
+        <div className="flex min-w-0 justify-center">
+          <RoleTabs />
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Notifications role={role} />
+          <UserMenu role={role} />
+        </div>
+      </header>
 
-      <div className="min-w-0">
-        <header className="glass sticky top-3 z-30 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl px-3 py-2.5 lg:top-4 lg:px-5">
-          <div className="flex min-w-0 items-center gap-2">
-            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="shrink-0 rounded-xl lg:hidden" aria-label="Open menu">
-                  <Menu aria-hidden />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="glass-strong flex w-[18.5rem] flex-col gap-5 border-glass-border p-4">
-                <SheetTitle className="sr-only">{role.title} menu</SheetTitle>
-                <SheetDescription className="sr-only">Navigate the {role.title} dashboard</SheetDescription>
-                <Brand />
-                <Nav role={role} onNavigate={() => setMenuOpen(false)} />
-              </SheetContent>
-            </Sheet>
-            <div className="min-w-0">
-              <p className="truncate font-display text-base font-semibold">{role.title} Dashboard</p>
-              <p className="hidden truncate text-xs text-muted-foreground md:block">{role.scope}</p>
-            </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5">
-            <Notifications role={role} />
-            <UserMenu role={role} />
-          </div>
-        </header>
-        <main className="py-4 lg:py-5">{children}</main>
-      </div>
+      <SectionTabs role={role} />
+      <main className="py-4 lg:py-5">{children}</main>
     </div>
   );
 }
