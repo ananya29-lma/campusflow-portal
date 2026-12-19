@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Frontend only, on user request: no server functions, database or auth. Shared cross-role state lives in the in-memory `PortalProvider` (`src/hooks/use-portal.tsx`), mounted in `__root.tsx` so it survives role switches.
+- Dashboards are data-driven: each role's modules and sub-modules are config in `src/lib/portal/*.ts`, rendered by generic blocks in `src/components/portal/`. Add a screen by adding config, not a new route. Why: the SOP is a menu hierarchy and more roles will follow.
+- Request transitions between roles go through `applyDecision` in `src/lib/portal/workflow.ts` (tested in `src/test/workflow.test.ts`), never ad hoc in components.

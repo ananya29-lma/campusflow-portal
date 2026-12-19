@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PortalRoleRouteImport } from './routes/portal.$role'
+import { Route as PortalRoleIndexRouteImport } from './routes/portal.$role.index'
+import { Route as PortalRoleModuleRouteImport } from './routes/portal.$role.$module'
+import { Route as PortalRoleGuideRouteImport } from './routes/portal.$role.guide'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalRoleRoute = PortalRoleRouteImport.update({
+  id: '/portal/$role',
+  path: '/portal/$role',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalRoleIndexRoute = PortalRoleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalRoleRoute,
+} as any)
+const PortalRoleModuleRoute = PortalRoleModuleRouteImport.update({
+  id: '/$module',
+  path: '/$module',
+  getParentRoute: () => PortalRoleRoute,
+} as any)
+const PortalRoleGuideRoute = PortalRoleGuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
+  getParentRoute: () => PortalRoleRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/portal/$role': typeof PortalRoleRouteWithChildren
+  '/portal/$role/$module': typeof PortalRoleModuleRoute
+  '/portal/$role/guide': typeof PortalRoleGuideRoute
+  '/portal/$role/': typeof PortalRoleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/portal/$role/$module': typeof PortalRoleModuleRoute
+  '/portal/$role/guide': typeof PortalRoleGuideRoute
+  '/portal/$role': typeof PortalRoleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/portal/$role': typeof PortalRoleRouteWithChildren
+  '/portal/$role/$module': typeof PortalRoleModuleRoute
+  '/portal/$role/guide': typeof PortalRoleGuideRoute
+  '/portal/$role/': typeof PortalRoleIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/portal/$role'
+    | '/portal/$role/$module'
+    | '/portal/$role/guide'
+    | '/portal/$role/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/portal/$role/$module' | '/portal/$role/guide' | '/portal/$role'
+  id:
+    | '__root__'
+    | '/'
+    | '/portal/$role'
+    | '/portal/$role/$module'
+    | '/portal/$role/guide'
+    | '/portal/$role/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PortalRoleRoute: typeof PortalRoleRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,56 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal/$role': {
+      id: '/portal/$role'
+      path: '/portal/$role'
+      fullPath: '/portal/$role'
+      preLoaderRoute: typeof PortalRoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal/$role/': {
+      id: '/portal/$role/'
+      path: '/'
+      fullPath: '/portal/$role/'
+      preLoaderRoute: typeof PortalRoleIndexRouteImport
+      parentRoute: typeof PortalRoleRoute
+    }
+    '/portal/$role/$module': {
+      id: '/portal/$role/$module'
+      path: '/$module'
+      fullPath: '/portal/$role/$module'
+      preLoaderRoute: typeof PortalRoleModuleRouteImport
+      parentRoute: typeof PortalRoleRoute
+    }
+    '/portal/$role/guide': {
+      id: '/portal/$role/guide'
+      path: '/guide'
+      fullPath: '/portal/$role/guide'
+      preLoaderRoute: typeof PortalRoleGuideRouteImport
+      parentRoute: typeof PortalRoleRoute
+    }
   }
 }
 
+interface PortalRoleRouteChildren {
+  PortalRoleModuleRoute: typeof PortalRoleModuleRoute
+  PortalRoleGuideRoute: typeof PortalRoleGuideRoute
+  PortalRoleIndexRoute: typeof PortalRoleIndexRoute
+}
+
+const PortalRoleRouteChildren: PortalRoleRouteChildren = {
+  PortalRoleModuleRoute: PortalRoleModuleRoute,
+  PortalRoleGuideRoute: PortalRoleGuideRoute,
+  PortalRoleIndexRoute: PortalRoleIndexRoute,
+}
+
+const PortalRoleRouteWithChildren = PortalRoleRoute._addFileChildren(
+  PortalRoleRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PortalRoleRoute: PortalRoleRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
