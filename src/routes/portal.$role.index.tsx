@@ -55,11 +55,7 @@ function Overview() {
 
   return (
     <div className="space-y-4 lg:space-y-5">
-      <Glass className="p-6 lg:p-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">{config.designation}</p>
-        <h1 className="mt-2 text-3xl font-semibold lg:text-4xl">Welcome, {config.person}</h1>
-        <p className="mt-3 max-w-3xl text-muted-foreground">{config.scope}</p>
-      </Glass>
+      <h1 className="sr-only">{config.title} overview</h1>
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         {stats.map((s) => (
