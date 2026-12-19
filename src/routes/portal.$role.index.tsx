@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowRightLeft, Inbox } from "lucide-react";
+import { ArrowRightLeft, Inbox } from "lucide-react";
 import { useState } from "react";
 
 import { Glass, StatCard, StatusBadge } from "@/components/portal/bits";
@@ -126,35 +126,6 @@ function Overview() {
             </p>
           )}
         </Glass>
-      </div>
-
-      <div>
-        <h2 className="mb-3 px-1 text-lg font-semibold">Your modules</h2>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {config.modules.map((m) => (
-            <Link
-              key={m.id}
-              to="/portal/$role/$module"
-              params={{ role: config.id, module: m.id }}
-              className="glass group flex flex-col rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <div className="flex items-center gap-3">
-                <span className="glass-soft grid size-10 shrink-0 place-items-center rounded-xl text-primary">
-                  <m.icon className="size-5" aria-hidden />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">Section {m.ref}</p>
-                  <h3 className="truncate font-semibold">{m.title}</h3>
-                </div>
-              </div>
-              <p className="mt-3 flex-1 text-sm text-muted-foreground">{m.summary}</p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                {m.subs.length} sub-modules
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-              </span>
-            </Link>
-          ))}
-        </div>
       </div>
 
       <RequestDialog request={requests.find((r) => r.id === openId)} role={config.id} onClose={() => setOpenId(null)} />
